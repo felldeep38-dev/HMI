@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Play, Square, LogOut, Hand, RefreshCw, 
   Home, User, TriangleAlert, Settings, Wrench, Info,
-  ArrowRight, Activity
+  ArrowRight
 } from 'lucide-react';
 
 // Interfaces for type safety
@@ -40,9 +40,98 @@ const LED: React.FC<LedProps> = ({ active, size = 'w-4 h-4', color = 'green' }) 
     className={`rounded-full border border-gray-600 shadow-sm ${size} ${
       active
         ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]'
-        : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]' // Default red for inactive if needed, or based on logic
+        : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]' 
     } ${!active && color === 'red' ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]' : ''}`}
   ></div>
+);
+
+const MachineDiagramSVG = () => (
+  <svg viewBox="0 0 800 350" className="w-full h-full bg-gray-100" preserveAspectRatio="none">
+    {/* Definitions for gradients/patterns */}
+    <defs>
+      <pattern id="diagonalHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="10" style={{stroke: '#e5e7eb', strokeWidth: 1}} />
+      </pattern>
+      <linearGradient id="metalGradient" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stopColor="#d1d5db" />
+        <stop offset="50%" stopColor="#f3f4f6" />
+        <stop offset="100%" stopColor="#d1d5db" />
+      </linearGradient>
+      <linearGradient id="windowGradient" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stopColor="#e5e7eb" stopOpacity="0.8" />
+        <stop offset="100%" stopColor="#dbeafe" stopOpacity="0.6" />
+      </linearGradient>
+    </defs>
+
+    {/* Main Frame Background */}
+    <rect x="0" y="0" width="800" height="350" fill="url(#metalGradient)" />
+    
+    {/* -- SECTION 1: Output Side (Left) -- */}
+    <g transform="translate(10, 10)">
+      <rect x="0" y="0" width="200" height="330" fill="#f9fafb" stroke="#6b7280" strokeWidth="2" />
+      {/* Window */}
+      <path d="M20,40 L180,40 L180,200 L120,250 L20,250 Z" fill="url(#windowGradient)" stroke="#9ca3af" strokeWidth="2" />
+      {/* Internal Mech */}
+      <rect x="40" y="150" width="100" height="10" fill="#4b5563" />
+      <rect x="50" y="130" width="20" height="40" fill="#9ca3af" />
+      <rect x="130" y="130" width="20" height="40" fill="#9ca3af" />
+    </g>
+
+    {/* -- SECTION 2: Sorter B (Column 1) -- */}
+    <g transform="translate(210, 10)">
+      <rect x="0" y="0" width="100" height="330" fill="#e5e7eb" stroke="#4b5563" strokeWidth="2" />
+      {/* Vertical Track */}
+      <rect x="30" y="20" width="40" height="200" fill="#374151" />
+      <rect x="35" y="25" width="30" height="190" fill="#1f2937" />
+      {/* Carriage */}
+      <rect x="25" y="60" width="50" height="40" fill="#d1d5db" stroke="#4b5563" />
+      {/* Blue Bin */}
+      <rect x="15" y="260" width="70" height="60" fill="#3b82f6" opacity="0.8" stroke="#2563eb" strokeWidth="2" />
+      <path d="M15,260 L85,260 L85,270 L15,270 Z" fill="#60a5fa" />
+    </g>
+
+    {/* -- SECTION 3: Middle (E-Stop 3) -- */}
+    <g transform="translate(310, 10)">
+      <rect x="0" y="0" width="180" height="330" fill="#f9fafb" stroke="#6b7280" strokeWidth="2" />
+      {/* Window with V cut */}
+      <path d="M20,40 L160,40 L160,200 L90,250 L20,200 Z" fill="url(#windowGradient)" stroke="#9ca3af" strokeWidth="2" />
+      {/* Internal Mech */}
+      <rect x="60" y="100" width="60" height="80" fill="none" stroke="#d1d5db" strokeWidth="2" />
+      <circle cx="90" cy="140" r="20" fill="#e5e7eb" stroke="#9ca3af" />
+    </g>
+
+    {/* -- SECTION 4: Sorter A (Column 2) -- */}
+    <g transform="translate(490, 10)">
+      <rect x="0" y="0" width="100" height="330" fill="#e5e7eb" stroke="#4b5563" strokeWidth="2" />
+      {/* Vertical Track */}
+      <rect x="30" y="20" width="40" height="200" fill="#374151" />
+      <rect x="35" y="25" width="30" height="190" fill="#1f2937" />
+      {/* Carriage */}
+      <rect x="25" y="60" width="50" height="40" fill="#d1d5db" stroke="#4b5563" />
+      {/* Blue Bin */}
+      <rect x="15" y="260" width="70" height="60" fill="#3b82f6" opacity="0.8" stroke="#2563eb" strokeWidth="2" />
+      <path d="M15,260 L85,260 L85,270 L15,270 Z" fill="#60a5fa" />
+    </g>
+
+    {/* -- SECTION 5: Input Side (Right) -- */}
+    <g transform="translate(590, 10)">
+      <rect x="0" y="0" width="200" height="330" fill="#f9fafb" stroke="#6b7280" strokeWidth="2" />
+      {/* Window */}
+      <path d="M20,40 L180,40 L180,250 L80,250 L20,200 Z" fill="url(#windowGradient)" stroke="#9ca3af" strokeWidth="2" />
+      {/* Internal Mech */}
+      <rect x="40" y="180" width="120" height="20" fill="#e5e7eb" stroke="#9ca3af" />
+      <rect x="140" y="160" width="20" height="20" fill="#4b5563" />
+    </g>
+
+    {/* Floor Line */}
+    <line x1="0" y1="340" x2="800" y2="340" stroke="#374151" strokeWidth="4" />
+    
+    {/* Hinges/Handles */}
+    <rect x="190" y="150" width="4" height="20" fill="#1f2937" /> {/* Door 1 Handle */}
+    <rect x="470" y="150" width="4" height="20" fill="#1f2937" /> {/* Door Middle Handle */}
+    <rect x="770" y="150" width="4" height="20" fill="#1f2937" /> {/* Door Right Handle */}
+
+  </svg>
 );
 
 const IndustrialHMI: React.FC = () => {
@@ -206,25 +295,9 @@ const IndustrialHMI: React.FC = () => {
 
              {/* DIAGRAM CONTAINER */}
              <div className="flex-grow relative border-2 border-gray-500 bg-white mb-2 shadow-inner overflow-hidden">
-                {/* 4 Bays Background */}
-                <div className="absolute inset-0 flex">
-                   {[0,1,2,3].map(i => (
-                     <div key={i} className="flex-1 border-r border-gray-300 relative bg-gray-50 p-2">
-                        {/* Mechanical visuals */}
-                        <div className="w-full h-full border border-gray-300 bg-gray-100 flex flex-col items-center pt-8 shadow-inner">
-                           {/* Upper Mech */}
-                           <div className="w-3/4 h-32 border border-gray-400 bg-gray-200 relative mb-4 overflow-hidden">
-                              <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0wIDBMNCA0Wk00IDBMMCA0WiIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+')] opacity-50"></div>
-                              {/* Moving Part */}
-                              <div className={`w-full h-4 bg-gray-400 absolute top-0 transition-all duration-1000 ${status === 'Running' ? 'top-12' : 'top-0'}`}></div>
-                           </div>
-                           {/* Lower Mech (The Blue box area) */}
-                           <div className="w-2/3 h-48 border-2 border-gray-400 bg-white relative flex flex-col justify-end">
-                              <div className="w-full h-16 bg-blue-200/50 border-t border-blue-300"></div>
-                           </div>
-                        </div>
-                     </div>
-                   ))}
+                {/* Replaced CSS drawing with Detailed SVG */}
+                <div className="absolute inset-0">
+                   <MachineDiagramSVG />
                 </div>
 
                 {/* --- OVERLAYS --- */}
@@ -233,9 +306,9 @@ const IndustrialHMI: React.FC = () => {
                 <div className="absolute top-2 left-2 flex flex-col items-center"><span className="text-[10px] font-bold text-gray-500">OK</span><LED active={diagnostics.every(d => d.type !== 'estop' || d.status)} size="w-5 h-5" /></div>
                 <div className="absolute top-2 right-2 flex flex-col items-center"><span className="text-[10px] font-bold text-gray-500">OK</span><LED active={diagnostics.every(d => d.type !== 'estop' || d.status)} size="w-5 h-5" /></div>
 
-                {/* Yellow Labels */}
-                <div className="absolute top-6 left-24 bg-yellow-300 border border-yellow-500 px-2 py-0.5 text-[10px] font-bold shadow-sm">Portal B</div>
-                <div className="absolute top-6 right-24 bg-yellow-300 border border-yellow-500 px-2 py-0.5 text-[10px] font-bold shadow-sm">Portal A</div>
+                {/* Yellow Labels - Adjusted positions for new layout */}
+                <div className="absolute top-6 left-[20%] bg-yellow-300 border border-yellow-500 px-2 py-0.5 text-[10px] font-bold shadow-sm">Portal B</div>
+                <div className="absolute top-6 right-[20%] bg-yellow-300 border border-yellow-500 px-2 py-0.5 text-[10px] font-bold shadow-sm">Portal A</div>
                 
                 <div className="absolute top-24 left-1 bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Output Side</div>
                 <div className="absolute top-24 right-1 bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Input Side</div>
@@ -244,17 +317,17 @@ const IndustrialHMI: React.FC = () => {
                 <div className="absolute top-36 left-1 bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">E-Stop 2</div>
                 <div className="absolute top-40 left-16 w-12 h-[1px] bg-black rotate-12"></div>
 
-                <div className="absolute top-28 left-[35%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">E-Stop 3</div>
-                <div className="absolute top-36 left-[38%] w-8 h-[1px] bg-black -rotate-45"></div>
+                <div className="absolute top-28 left-[45%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">E-Stop 3</div>
+                <div className="absolute top-36 left-[48%] w-8 h-[1px] bg-black -rotate-45"></div>
 
                 {/* Door Locks */}
                 <div className="absolute bottom-32 left-1 bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Door Lock 3</div>
                 <div className="absolute bottom-28 left-8"><LED active={diagnostics.find(d => d.id === 8)?.status ?? true} size="w-3 h-3" /></div>
                 
-                <div className="absolute bottom-40 left-[32%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Door Lock 2</div>
+                <div className="absolute bottom-40 left-[42%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Door Lock 2</div>
                 
-                <div className="absolute bottom-40 right-[18%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Door Lock 1</div>
-                <div className="absolute bottom-32 right-[15%] text-center">
+                <div className="absolute bottom-40 right-[15%] bg-yellow-300 border border-yellow-500 px-1 py-0.5 text-[10px] font-bold shadow-sm">Door Lock 1</div>
+                <div className="absolute bottom-32 right-[12%] text-center">
                     <span className="text-[10px] font-bold block text-gray-600">OK</span>
                     <span className="text-[10px] block text-gray-500">tray input</span>
                 </div>
