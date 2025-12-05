@@ -1,0 +1,5 @@
+{
+  "name": "Industrial HMI Dashboard",
+  "description": "A simulation of an industrial Human-Machine Interface (HMI) for a sorter machine, featuring real-time status monitoring, diagnostic controls, and production counters.",
+  "requestFramePermissions": []
+}
